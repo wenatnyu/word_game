@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>0478 硬件词汇｜双语背单词小游戏（离线版）</title>
+  <style>
+    :root {
+      --bg:#0f172a; /* slate-900 */
+      --panel:#111827; /* gray-900 */
+      --card:#1f2937; /* gray-800 */
+      --muted:#9ca3af; /* gray-400 */
+      --text:#e5e7eb; /* gray-200 */
+      --accent:#22d3ee; /* cyan-400 */
+      --good:#34d399; /* emerald-400 */
+      --bad:#f87171; /* red-400 */
+    }
+    html,body{height:100%}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#0b1025);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,"PingFang SC","Hiragino Sans GB","Microsoft Yahei",sans-serif;}
+    .wrap{max-width:980px;margin:24px auto;padding:0 16px}
+    header{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+    h1{font-size:20px;margin:0;font-weight:700;letter-spacing:.3px}
+    .sub{font-size:12px;color:var(--muted)}
+    .bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+    .btn, select, input[type="text"], .chip{background:var(--card);color:var(--text);border:1px solid #334155;border-radius:10px;padding:10px 12px}
+    .btn{cursor:pointer;user-select:none}
+    .btn[disabled]{opacity:.5;cursor:not-allowed}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tabs .btn.active{outline:2px solid var(--accent)}
+    .panel{background:var(--panel);border:1px solid #1f2b4a;border-radius:16px;padding:14px}
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .fill{flex:1}
+    .card{background:var(--card);border:1px solid #2b3a6a;border-radius:16px;padding:16px;min-height:140px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+    .big{font-size:22px;font-weight:700}
+    .mid{font-size:16px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+    .option{background:#0b122a;border:1px solid #2b3a6a;border-radius:12px;padding:12px;text-align:center;cursor:pointer}
+    .option.correct{outline:2px solid var(--good)}
+    .option.wrong{outline:2px solid var(--bad)}
+    .hint{color:var(--muted);font-size:12px}
+    .right{color:var(--good)}
+    .wrong{color:var(--bad)}
+    .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; background:#0b122a;border:1px solid #2b3a6a;border-radius:8px;padding:2px 6px;font-size:12px}
+    footer{margin-top:16px;color:var(--muted);font-size:12px}
+    details{background:var(--card);border:1px dashed #334155;border-radius:12px;padding:8px}
+    summary{cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>IGCSE 0478 Chapter 3: Hardware Vocabulary ｜ 双语背单词小游戏</h1>
+        <div class="sub">离线静态网页 · 无需服务器 · 支持手机/电脑 · 数据保存在浏览器本地</div>
+      </div>
+      <button class="btn" id="resetBtn" title="清空做题记录">重置进度</button>
+    </header>
+
+    <div class="bar row">
+      <div class="row" style="gap:6px">
+        <span class="hint">方向</span>
+        <select id="direction">
+          <option value="EN2ZH">英 → 中</option>
+          <option value="ZH2EN">中 → 英</option>
+        </select>
+      </div>
+      <div class="row" style="gap:6px">
+        <span class="hint">模式</span>
+        <div class="tabs">
+          <button class="btn active" data-tab="flash">闪卡</button>
+          <button class="btn" data-tab="choice">选择题</button>
+          <button class="btn" data-tab="spell">拼写</button>
+        </div>
+      </div>
+      <div class="fill"></div>
+      <div class="chip" id="progressChip">已掌握：0 / 0</div>
+    </div>
+
+    <!-- 闪卡模式 -->
+    <section class="panel" id="tab-flash">
+      <div class="card" id="flashCard">
+        <div class="big" id="flashFront">加载中…</div>
+        <div class="mid" id="flashBack" style="display:none"></div>
+      </div>
+      <div class="bar">
+        <button class="btn" id="flipBtn">翻转/显示答案 (空格)</button>
+        <button class="btn" id="prevBtn">上一张 (←)</button>
+        <button class="btn" id="nextBtn">下一张 (→)</button>
+        <button class="btn" id="markKnownBtn">标记已掌握</button>
+        <button class="btn" id="shuffleBtn">打乱顺序</button>
+      </div>
+    </section>
+
+    <!-- 选择题模式 -->
+    <section class="panel" id="tab-choice" style="display:none">
+      <div class="card">
+        <div class="mid" id="choiceNo"></div>
+        <div class="big" id="choiceQ">—</div>
+      </div>
+      <div class="grid" id="choiceOptions" style="margin-top:10px"></div>
+      <div class="bar">
+        <button class="btn" id="choiceNext">下一题</button>
+        <span id="choiceFeedback" class="hint"></span>
+      </div>
+    </section>
+
+    <!-- 拼写模式 -->
+    <section class="panel" id="tab-spell" style="display:none">
+      <div class="card">
+        <div class="mid" id="spellNo"></div>
+        <div class="big" id="spellPrompt">—</div>
+        <div style="margin-top:12px; width:100%; max-width:560px" class="row">
+          <input class="fill" id="spellInput" type="text" placeholder="请在此输入答案，回车提交" />
+          <button class="btn" id="spellSubmit">提交 (回车)</button>
+        </div>
+        <div style="margin-top:8px" class="hint" id="spellHint"></div>
+      </div>
+      <div class="bar">
+        <button class="btn" id="spellSkip">跳过</button>
+        <button class="btn" id="spellReveal">显示答案</button>
+      </div>
+    </section>
+
+    <details style="margin-top:14px">
+      <summary>说明 / 数据来源 & 小更正（建议保留给学生查看）</summary>
+      <div style="margin-top:8px">
+        本页面词汇基于 IGCSE Computer Science 0478 第 3 章（Hardware）术语整理，并配以简明中文释义以便记忆。为教学准确性，对原清单中的个别显然的拼写/术语失误做了修正，例如：
+        <ul>
+          <li>将 <em>charge couple device</em> 更正为 <strong>charge‑coupled device (CCD)</strong></li>
+          <li>将 <em>snode</em> 更正为 <strong>anode</strong>（阳极）</li>
+          <li>将 <em>computer sided design</em> 更正为 <strong>computer‑aided design (CAD)</strong></li>
+          <li>用更常见的表述 <strong>Fetch–Decode–Execute cycle</strong>（亦接受 F–E–D 的写法）</li>
+        </ul>
+        你可以在文件底部的 <span class="kbd">WORDS</span> 常量里增删词条；刷新后自动生效。
+      </div>
+    </details>
+
+    <footer>
+      <div>小贴士：
+        <span class="kbd">空格</span> 翻卡、
+        <span class="kbd">←/→</span> 上/下一张、
+        <span class="kbd">回车</span> 提交拼写。
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // === 词汇表（可自行增删改）===
+    // en: 英文术语；zh: 中文简释；aliases: 可接受的英文同义/缩写（可省略）
+    const WORDS = [
+      {en:"central processing unit (CPU)", zh:"中央处理器；负责执行所有指令与数据处理"},
+      {en:"integrated circuit", zh:"集成电路（芯片）", aliases:["IC"]},
+      {en:"von Neumann architecture", zh:"冯·诺依曼结构；存储程序概念"},
+      {en:"Arithmetic & Logic Unit (ALU)", zh:"算术逻辑单元", aliases:["ALU","arithmetic logic unit"]},
+      {en:"accumulator (ACC)", zh:"累加器；通用寄存器", aliases:["ACC"]},
+      {en:"memory address register (MAR)", zh:"存储器地址寄存器", aliases:["MAR"]},
+      {en:"current instruction register (CIR)", zh:"当前指令寄存器", aliases:["CIR"]},
+      {en:"memory data register (MDR)", zh:"存储器数据寄存器", aliases:["MDR"]},
+      {en:"program counter (PC)", zh:"程序计数器", aliases:["PC","instruction pointer"]},
+      {en:"control unit", zh:"控制单元"},
+      {en:"system clock", zh:"系统时钟"},
+      {en:"clock cycle", zh:"时钟周期"},
+      {en:"immediate access store (IAS)", zh:"立即存取存储器（主存）", aliases:["IAS","main memory"]},
+      {en:"backing store", zh:"后备存储（外存）"},
+      {en:"cache", zh:"缓存（高速缓冲存储）"},
+      {en:"register", zh:"寄存器"},
+      {en:"address", zh:"地址（内存定位标签）"},
+      {en:"memory location", zh:"存储单元/内存地址"},
+      {en:"system buses", zh:"系统总线"},
+      {en:"address bus", zh:"地址总线"},
+      {en:"data bus", zh:"数据总线"},
+      {en:"control bus", zh:"控制总线"},
+      {en:"unidirectional", zh:"单向"},
+      {en:"bidirectional", zh:"双向"},
+      {en:"word", zh:"字（字长）"},
+      {en:"overclocking", zh:"超频"},
+      {en:"core", zh:"核心（CPU核）"},
+      {en:"dual core", zh:"双核"},
+      {en:"quad core", zh:"四核"},
+      {en:"Fetch–Decode–Execute cycle", zh:"取指–译码–执行 周期", aliases:["fetch execute decode","fetch decode execute","fetch–execute–decode"]},
+      {en:"Basic Input/Output System (BIOS)", zh:"基本输入输出系统（固件）", aliases:["BIOS"]},
+      {en:"opcode", zh:"操作码"},
+      {en:"operand", zh:"操作数"},
+      {en:"instruction set", zh:"指令集"},
+      {en:"embedded system", zh:"嵌入式系统"},
+      {en:"barcode", zh:"条形码"},
+      {en:"key field", zh:"主键字段（唯一标识）"},
+      {en:"quick response (QR) code", zh:"二维码（快速响应码）", aliases:["qr code"]},
+      {en:"frame QR code", zh:"框架二维码（带广告位）"},
+      {en:"digital to analogue converter (DAC)", zh:"数模转换器", aliases:["DAC","digital-to-analog converter"]},
+      {en:"analogue to digital converter (ADC)", zh:"模数转换器", aliases:["ADC","analog-to-digital converter"]},
+      {en:"charge-coupled device (CCD)", zh:"电荷耦合器件", aliases:["CCD"]},
+      {en:"virtual keyboard", zh:"虚拟键盘"},
+      {en:"touch screen", zh:"触摸屏"},
+      {en:"repetitive strain injury (RSI)", zh:"重复性劳损", aliases:["RSI"]},
+      {en:"optical mouse", zh:"光电鼠标"},
+      {en:"pointing device", zh:"指点设备"},
+      {en:"complementary metal-oxide semiconductor (CMOS)", zh:"互补金属氧化物半导体", aliases:["CMOS"]},
+      {en:"digital signal processor (DSP)", zh:"数字信号处理器", aliases:["DSP"]},
+      {en:"optical character recognition (OCR)", zh:"光学字符识别", aliases:["OCR"]},
+      {en:"computer-aided design (CAD)", zh:"计算机辅助设计", aliases:["CAD"]},
+      {en:"computed tomography (CT) scanner", zh:"计算机断层扫描仪", aliases:["CT scanner","CT"]},
+      {en:"capacitive touch screen", zh:"电容式触摸屏"},
+      {en:"infra-red touch screen", zh:"红外式触摸屏", aliases:["infrared touch screen"]},
+      {en:"resistive touch screen", zh:"电阻式触摸屏"},
+      {en:"actuator", zh:"执行器"},
+      {en:"digital micromirror device (DMD)", zh:"数字微镜器件", aliases:["DMD"]},
+      {en:"thermal bubble", zh:"热气泡（喷墨技术）"},
+      {en:"piezoelectric crystal", zh:"压电晶体"},
+      {en:"direct 3D printing", zh:"直接式 3D 打印"},
+      {en:"binder 3D printing", zh:"粘结剂 3D 打印"},
+      {en:"cathode", zh:"阴极"},
+      {en:"anode", zh:"阳极"},
+      {en:"organic LED (OLED)", zh:"有机发光二极管", aliases:["OLED"]},
+      {en:"loudspeaker", zh:"扬声器"},
+      {en:"memory", zh:"存储器（主存）"},
+      {en:"random access memory (RAM)", zh:"随机存取存储器", aliases:["RAM"]},
+      {en:"read only memory (ROM)", zh:"只读存储器", aliases:["ROM","read-only memory"]},
+      {en:"dynamic RAM (DRAM)", zh:"动态 RAM", aliases:["DRAM"]},
+      {en:"static RAM (SRAM)", zh:"静态 RAM", aliases:["SRAM"]},
+      {en:"volatile", zh:"易失性（断电丢失）"},
+      {en:"refresh", zh:"刷新（维持电荷）"},
+      {en:"flip-flop", zh:"触发器"},
+      {en:"latency", zh:"延迟"},
+      {en:"SSD endurance", zh:"SSD 寿命（写入耐久度）"},
+      {en:"optical storage", zh:"光存储（CD/DVD/BD）"},
+      {en:"dual layering", zh:"双层记录"},
+      {en:"virtual memory", zh:"虚拟内存"},
+      {en:"disk thrashing (HDD)", zh:"磁盘抖动/疯狂换页", aliases:["thrashing"]},
+      {en:"thrash point", zh:"抖动点（系统停滞点）"},
+      {en:"data redundancy", zh:"数据冗余"},
+      {en:"cloud storage", zh:"云存储"},
+      {en:"network interface card (NIC)", zh:"网卡", aliases:["NIC"]},
+      {en:"router", zh:"路由器"},
+      {en:"static IP address", zh:"静态 IP 地址"},
+      {en:"MAC address", zh:"MAC 地址（物理地址）"},
+      {en:"dynamic IP address", zh:"动态 IP 地址"},
+      {en:"dynamic host configuration protocol (DHCP)", zh:"动态主机配置协议", aliases:["DHCP"]},
+    ];
+
+    // === 状态与工具 ===
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+    let order = WORDS.map((_,i)=>i);
+    let idx = 0;
+    const PROG_KEY = 'vocab3_progress_v1';
+    let prog = loadProgress();
+
+    function saveProgress(){ localStorage.setItem(PROG_KEY, JSON.stringify(prog)); }
+    function loadProgress(){
+      try{ return JSON.parse(localStorage.getItem(PROG_KEY))||{correct:{}} }catch{ return {correct:{}} }
+    }
+    function incCorrect(i){ const k = keyOf(i); prog.correct[k] = (prog.correct[k]||0)+1; saveProgress(); refreshProgress(); }
+    function resetProgress(){ prog = {correct:{}}; saveProgress(); refreshProgress(); }
+    function keyOf(i){ return normalize(WORDS[i].en) }
+    function masteredCount(){
+      let m=0; for(const [k,v] of Object.entries(prog.correct)) if(v>=3) m++;
+      return m;
+    }
+    function refreshProgress(){ $('#progressChip').textContent = `已掌握：${masteredCount()} / ${WORDS.length}` }
+
+    function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]] } return arr }
+    function normalize(s){ return (s||'').toLowerCase().replace(/\((.*?)\)/g,' ').replace(/[^a-z0-9\u4e00-\u9fa5]+/gi,' ').replace(/\s+/g,' ').trim() }
+    function enAccepted(en, aliases=[]) {
+      const inParen = Array.from((en.match(/\(([^)]+)\)/g)||[]), m=>m.slice(1,-1));
+      return [en, ...inParen, ...aliases].map(normalize).filter(Boolean);
+    }
+
+    function current(){ return WORDS[ order[idx] ] }
+
+    // === 闪卡 ===
+    function renderFlash(){
+      const w = current();
+      const dir = $('#direction').value;
+      const front = dir==='EN2ZH'? w.en : w.zh;
+      const back  = dir==='EN2ZH'? w.zh : w.en;
+      $('#flashFront').textContent = front;
+      $('#flashBack').textContent = back;
+      $('#flashBack').style.display='none';
+    }
+
+    function flipCard(){
+      const back = $('#flashBack');
+      back.style.display = back.style.display==='none' ? 'block' : 'none';
+    }
+
+    // === 选择题 ===
+    function newChoice(){
+      const dir = $('#direction').value;
+      const w = current();
+      $('#choiceNo').textContent = `第 ${idx+1} / ${order.length} 题`;
+      $('#choiceQ').textContent = dir==='EN2ZH'? w.en : w.zh;
+      $('#choiceFeedback').textContent = '';
+
+      const correct = dir==='EN2ZH' ? w.zh : w.en;
+      const opts = new Set([correct]);
+      while(opts.size<4){
+        const r = WORDS[Math.floor(Math.random()*WORDS.length)];
+        opts.add(dir==='EN2ZH'? r.zh : r.en);
+      }
+      const container = $('#choiceOptions');
+      container.innerHTML='';
+      shuffle([...opts]).forEach(text=>{
+        const div = document.createElement('div');
+        div.className='option';
+        div.textContent = text;
+        div.onclick = ()=>{
+          if(div.dataset.done) return;
+          const ok = normalize(text)===normalize(correct);
+          if(ok){ div.classList.add('correct'); $('#choiceFeedback').innerHTML = '<span class="right">✅ 正确！</span>'; incCorrect(order[idx]); }
+          else { div.classList.add('wrong'); $('#choiceFeedback').innerHTML = `<span class="wrong">❌ 再想想。正确答案：${correct}</span>`; }
+          $$ ('#choiceOptions .option').forEach(e=>e.dataset.done=true);
+        };
+        container.appendChild(div);
+      });
+    }
+
+    // === 拼写 ===
+    function newSpell(){
+      const dir = $('#direction').value;
+      const w = current();
+      $('#spellNo').textContent = `第 ${idx+1} / ${order.length} 题`;
+      $('#spellPrompt').textContent = dir==='EN2ZH'? w.zh : w.en;
+      $('#spellInput').value='';
+      $('#spellHint').textContent = '';
+      $('#spellInput').focus();
+    }
+
+    function submitSpell(){
+      const dir = $('#direction').value;
+      const w = current();
+      const val = $('#spellInput').value;
+      if(!val) return;
+      if(dir==='ZH2EN'){
+        const acc = enAccepted(w.en, w.aliases||[]);
+        const ok = acc.includes(normalize(val));
+        if(ok){ $('#spellHint').innerHTML = '<span class="right">✅ 正确！</span>'; incCorrect(order[idx]); }
+        else { $('#spellHint').innerHTML = `<span class="wrong">❌ 正确答案：${w.en}</span>`; }
+      }else{
+        // EN2ZH：中文答案允许空格差异
+        const ok = normalize(val)===normalize(w.zh);
+        if(ok){ $('#spellHint').innerHTML = '<span class="right">✅ 正确！</span>'; incCorrect(order[idx]); }
+        else { $('#spellHint').innerHTML = `<span class="wrong">❌ 正确答案：${w.zh}</span>`; }
+      }
+    }
+
+    // === Tab 切换 ===
+    function switchTab(name){
+      $$('.tabs .btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+      $('#tab-flash').style.display = name==='flash'? 'block':'none';
+      $('#tab-choice').style.display= name==='choice'? 'block':'none';
+      $('#tab-spell').style.display = name==='spell'? 'block':'none';
+      if(name==='flash') renderFlash();
+      if(name==='choice') newChoice();
+      if(name==='spell') newSpell();
+    }
+
+    // === 导航 ===
+    function move(delta){ idx = (idx+delta+order.length)%order.length; renderAll() }
+    function renderAll(){
+      renderFlash(); newChoice(); newSpell(); refreshProgress();
+    }
+
+    // === 事件绑定 ===
+    $('#flipBtn').onclick = flipCard;
+    $('#prevBtn').onclick = ()=>move(-1);
+    $('#nextBtn').onclick = ()=>move(1);
+    $('#markKnownBtn').onclick = ()=>{ incCorrect(order[idx]); flipCard(); };
+    $('#shuffleBtn').onclick = ()=>{ order = shuffle(order); idx = 0; renderAll(); };
+
+    $('#choiceNext').onclick = ()=>move(1);
+
+    $('#spellSubmit').onclick = submitSpell;
+    $('#spellReveal').onclick = ()=>{ const w=current(); const dir=$('#direction').value; $('#spellHint').innerHTML = dir==='EN2ZH'? `👉 ${w.zh}` : `👉 ${w.en}` };
+    $('#spellSkip').onclick = ()=>move(1);
+
+    $('#direction').onchange = ()=>renderAll();
+    $('#resetBtn').onclick = ()=>{ if(confirm('确定清空做题记录？')){ resetProgress(); } };
+
+    document.addEventListener('keydown', (e)=>{
+      if(e.target===$('#spellInput')){
+        if(e.key==='Enter'){ submitSpell(); }
+        return;
+      }
+      if(e.code==='Space'){ e.preventDefault(); flipCard(); }
+      if(e.key==='ArrowLeft'){ move(-1); }
+      if(e.key==='ArrowRight'){ move(1); }
+    });
+
+    // 初始
+    order = shuffle(order);
+    refreshProgress();
+    renderAll();
+  </script>
+</body>
+</html>
