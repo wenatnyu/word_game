@@ -1,0 +1,618 @@
+[
+  {
+    "en": "central processing unit",
+    "zh": "中央处理器",
+    "en_concept": "The component responsible for executing and processing all instructions and data in a computer.",
+    "zh_concept": "负责执行和处理计算机中所有指令和数据的核心部件。",
+    "aliases": ["CPU", "processor"]
+  },
+  {
+    "en": "integrated circuit",
+    "zh": "集成电路",
+    "en_concept": "A chip made from semiconductor material that implements the functions of a larger circuit built from discrete components.",
+    "zh_concept": "用半导体材料制成的芯片，将由分立器件构成的大型电路的功能集成在一起。",
+    "aliases": ["IC", "microchip", "chip"]
+  },
+  {
+    "en": "von Neumann architecture",
+    "zh": "冯·诺依曼结构",
+    "en_concept": "A computer architecture that introduced the stored-program concept.",
+    "zh_concept": "引入“存储程序”概念的计算机体系结构。",
+    "aliases": ["stored-program architecture"]
+  },
+  {
+    "en": "Arithmetic & Logic Unit",
+    "zh": "算术逻辑单元",
+    "en_concept": "The CPU component that performs arithmetic and logical operations.",
+    "zh_concept": "在CPU中执行算术与逻辑运算的部件。",
+    "aliases": ["ALU"]
+  },
+  {
+    "en": "accumulator",
+    "zh": "累加器",
+    "en_concept": "A general-purpose temporary register that stores numerical values during operations.",
+    "zh_concept": "在运算过程中暂存数值的通用寄存器。",
+    "aliases": ["ACC"]
+  },
+  {
+    "en": "memory address register",
+    "zh": "存储器地址寄存器",
+    "en_concept": "Holds the address of the memory location being read from or written to.",
+    "zh_concept": "存放当前正被读写的内存地址。",
+    "aliases": ["MAR"]
+  },
+  {
+    "en": "current instruction register",
+    "zh": "当前指令寄存器",
+    "en_concept": "Stores the instruction currently being decoded and executed.",
+    "zh_concept": "保存当前正在译码与执行的指令。",
+    "aliases": ["CIR"]
+  },
+  {
+    "en": "memory data register",
+    "zh": "存储器数据寄存器",
+    "en_concept": "Holds data just read from memory or about to be written to memory.",
+    "zh_concept": "存放刚从内存读出或即将写入内存的数据。",
+    "aliases": ["MDR"]
+  },
+  {
+    "en": "program counter",
+    "zh": "程序计数器",
+    "en_concept": "Stores the address of the next instruction to fetch.",
+    "zh_concept": "保存下一条待取指令的内存地址。",
+    "aliases": ["PC"]
+  },
+  {
+    "en": "control unit",
+    "zh": "控制单元",
+    "en_concept": "Coordinates data flow and program execution by issuing control signals over the control bus.",
+    "zh_concept": "通过在控制总线上发出控制信号来协调数据流与程序执行。",
+    "aliases": ["CU"]
+  },
+  {
+    "en": "system clock",
+    "zh": "系统时钟",
+    "en_concept": "Generates timing signals to synchronize operations across the computer.",
+    "zh_concept": "产生定时信号以同步计算机各部件的运行。",
+    "aliases": []
+  },
+  {
+    "en": "clock cycle",
+    "zh": "时钟周期",
+    "en_concept": "One tick of the system clock; clock speed is measured in GHz (billions of cycles per second).",
+    "zh_concept": "系统时钟的一次跳变；时钟速度以GHz（每秒十亿次）计。",
+    "aliases": []
+  },
+  {
+    "en": "immediate access store",
+    "zh": "立即存取存储器",
+    "en_concept": "Memory that holds data and programs needed by the control unit.",
+    "zh_concept": "保存控制单元所需数据与程序的内存。",
+    "aliases": ["IAS", "main memory"]
+  },
+  {
+    "en": "backing store",
+    "zh": "后备存储",
+    "en_concept": "Secondary storage used for permanent data storage when power is off.",
+    "zh_concept": "用于断电后长期保存数据的二级存储设备。",
+    "aliases": ["secondary storage"]
+  },
+  {
+    "en": "cache",
+    "zh": "缓存",
+    "en_concept": "Fast temporary storage (often SRAM) for frequently used data/instructions to speed up access.",
+    "zh_concept": "用于存放常用数据/指令以加快访问的高速临时存储（常用SRAM）。",
+    "aliases": ["CPU cache", "web cache", "database cache", "DNS cache"]
+  },
+  {
+    "en": "register",
+    "zh": "寄存器",
+    "en_concept": "A small, fast storage location in the CPU for data or instructions during the FDE cycle.",
+    "zh_concept": "CPU内用于在取指-译码-执行周期中暂存数据或指令的高速小型存储单元。",
+    "aliases": []
+  },
+  {
+    "en": "address",
+    "zh": "地址",
+    "en_concept": "A label for a memory location used by the CPU to track data.",
+    "zh_concept": "CPU用于定位数据的内存位置标识。",
+    "aliases": []
+  },
+  {
+    "en": "memory location",
+    "zh": "存储单元",
+    "en_concept": "A numbered place in memory where a value can be stored.",
+    "zh_concept": "内存中可存放一个数值的编号位置。",
+    "aliases": []
+  },
+  {
+    "en": "system buses",
+    "zh": "系统总线",
+    "en_concept": "Connections that carry data, addresses, and control signals between major components.",
+    "zh_concept": "在主要部件之间传输数据、地址与控制信号的连接通道。",
+    "aliases": ["bus"]
+  },
+  {
+    "en": "address bus",
+    "zh": "地址总线",
+    "en_concept": "The bus that carries memory addresses.",
+    "zh_concept": "传输内存地址的总线。",
+    "aliases": []
+  },
+  {
+    "en": "data bus",
+    "zh": "数据总线",
+    "en_concept": "The bus that carries data between CPU, memory and I/O devices.",
+    "zh_concept": "在CPU、内存与输入/输出设备之间传输数据的总线。",
+    "aliases": []
+  },
+  {
+    "en": "control bus",
+    "zh": "控制总线",
+    "en_concept": "The bus that carries control signals from the control unit.",
+    "zh_concept": "传输来自控制单元控制信号的总线。",
+    "aliases": []
+  },
+  {
+    "en": "unidirectional",
+    "zh": "单向",
+    "en_concept": "Able to travel in only one direction (used to describe data flow).",
+    "zh_concept": "仅能朝一个方向传输（用于描述数据流）。",
+    "aliases": []
+  },
+  {
+    "en": "bidirectional",
+    "zh": "双向",
+    "en_concept": "Able to travel in both directions (used to describe data flow).",
+    "zh_concept": "可以双向传输（用于描述数据流）。",
+    "aliases": []
+  },
+  {
+    "en": "word",
+    "zh": "字（机器字）",
+    "en_concept": "A group of bits treated as a single unit by a computer (e.g., 64-bit word).",
+    "zh_concept": "计算机按整体处理的一组比特（如64位字）。",
+    "aliases": []
+  },
+  {
+    "en": "overclocking",
+    "zh": "超频",
+    "en_concept": "Running the system clock at a higher frequency than recommended.",
+    "zh_concept": "将系统时钟频率提高到建议值之上的做法。",
+    "aliases": []
+  },
+  {
+    "en": "core",
+    "zh": "处理器核心",
+    "en_concept": "A unit on a CPU containing an ALU, control unit, and registers.",
+    "zh_concept": "CPU中的一个单元，包含ALU、控制单元与寄存器。",
+    "aliases": []
+  },
+  {
+    "en": "dual core",
+    "zh": "双核",
+    "en_concept": "A CPU that contains two cores.",
+    "zh_concept": "包含两个核心的CPU。",
+    "aliases": []
+  },
+  {
+    "en": "quad core",
+    "zh": "四核",
+    "en_concept": "A CPU that contains four cores.",
+    "zh_concept": "包含四个核心的CPU。",
+    "aliases": []
+  },
+  {
+    "en": "Fetch–Decode–Execute cycle",
+    "zh": "取指–译码–执行循环",
+    "en_concept": "The cycle in which instructions/data are fetched from memory, decoded, and executed.",
+    "zh_concept": "从内存取指、对指令译码并执行的循环过程。",
+    "aliases": ["FDE cycle", "Fetch–Execute–Decode"]
+  },
+  {
+    "en": "Basic Input/Output System",
+    "zh": "基本输入/输出系统",
+    "en_concept": "Firmware programs that initialize the computer during boot-up.",
+    "zh_concept": "在计算机启动时执行初始化的一组固件程序。",
+    "aliases": ["BIOS"]
+  },
+  {
+    "en": "opcode",
+    "zh": "操作码",
+    "en_concept": "The part of a machine instruction that specifies the operation to perform.",
+    "zh_concept": "机器指令中指示要执行何种操作的部分。",
+    "aliases": []
+  },
+  {
+    "en": "operand",
+    "zh": "操作数",
+    "en_concept": "The part of a machine instruction that identifies the data to use.",
+    "zh_concept": "机器指令中指示所用数据的部分。",
+    "aliases": []
+  },
+  {
+    "en": "instruction set",
+    "zh": "指令集",
+    "en_concept": "The complete set of machine code instructions for a microprocessor.",
+    "zh_concept": "某微处理器所支持的全部机器码指令集合。",
+    "aliases": []
+  },
+  {
+    "en": "embedded system",
+    "zh": "嵌入式系统",
+    "en_concept": "A combination of hardware and software designed to perform specific functions.",
+    "zh_concept": "为执行特定功能而设计的软硬件组合系统。",
+    "aliases": []
+  },
+  {
+    "en": "barcode",
+    "zh": "条形码",
+    "en_concept": "Data represented by dark and light lines of varying thickness, read by a scanner.",
+    "zh_concept": "用不同粗细的深浅线条表示数据并通过扫描器读出的编码。",
+    "aliases": []
+  },
+  {
+    "en": "key field",
+    "zh": "关键字段",
+    "en_concept": "A field that uniquely identifies a record in a file.",
+    "zh_concept": "在文件中可唯一标识一条记录的字段。",
+    "aliases": ["primary key (contextual)"]
+  },
+  {
+    "en": "quick response code",
+    "zh": "二维码",
+    "en_concept": "A matrix of dark and light squares representing data that can be read by a camera and app.",
+    "zh_concept": "由深浅方块组成的矩阵编码，可用相机与应用识读。",
+    "aliases": ["QR code"]
+  },
+  {
+    "en": "frame QR code",
+    "zh": "框架二维码",
+    "en_concept": "A QR code variant that includes space for advertising or a frame.",
+    "zh_concept": "带有广告位或边框区域的二维码变体。",
+    "aliases": []
+  },
+  {
+    "en": "digital to analogue converter",
+    "zh": "数模转换器",
+    "en_concept": "Converts digital data into analogue signals to drive devices like motors or relays.",
+    "zh_concept": "将数字数据转换为模拟信号以驱动电机、继电器等。",
+    "aliases": ["DAC", "D/A converter"]
+  },
+  {
+    "en": "analogue to digital converter",
+    "zh": "模数转换器",
+    "en_concept": "Converts analogue sensor data into a form a computer can process.",
+    "zh_concept": "将传感器等模拟数据转换为计算机可处理的数字形式。",
+    "aliases": ["ADC", "A/D converter"]
+  },
+  {
+    "en": "charge-coupled device",
+    "zh": "电荷耦合器件",
+    "en_concept": "A light-sensitive array of tiny sensors acting as photodiodes.",
+    "zh_concept": "由大量作为光电二极管的微小传感器组成的感光器件。",
+    "aliases": ["CCD", "charge couple device"]
+  },
+  {
+    "en": "virtual keyboard",
+    "zh": "虚拟键盘",
+    "en_concept": "An on-screen keyboard using a touch screen to emulate a physical keyboard.",
+    "zh_concept": "用触摸屏模拟物理键盘的屏幕键盘。",
+    "aliases": []
+  },
+  {
+    "en": "touch screen",
+    "zh": "触摸屏",
+    "en_concept": "A screen that lets the user interact by touching with a finger or stylus.",
+    "zh_concept": "通过手指或触控笔触摸即可交互的显示屏。",
+    "aliases": []
+  },
+  {
+    "en": "repetitive strain injury",
+    "zh": "重复性劳损",
+    "en_concept": "Pain in muscles, nerves, or tendons caused by repetitive actions.",
+    "zh_concept": "由重复动作引起的肌肉、神经或肌腱损伤与疼痛。",
+    "aliases": ["RSI"]
+  },
+  {
+    "en": "optical mouse",
+    "zh": "光电鼠标",
+    "en_concept": "A pointing device that uses an LED to track movement and report coordinates.",
+    "zh_concept": "用LED跟踪移动并上报坐标的指点设备。",
+    "aliases": []
+  },
+  {
+    "en": "pointing device",
+    "zh": "指点设备",
+    "en_concept": "An input device used to control an onscreen cursor or make selections.",
+    "zh_concept": "用于控制屏幕光标或进行选择的输入设备。",
+    "aliases": []
+  },
+  {
+    "en": "complementary metal–oxide–semiconductor",
+    "zh": "互补金属氧化物半导体",
+    "en_concept": "A semiconductor technology widely used in sensors and integrated circuits.",
+    "zh_concept": "广泛用于传感器与集成电路的半导体工艺技术。",
+    "aliases": ["CMOS", "complementary metal oxide semi-conductor"]
+  },
+  {
+    "en": "digital signal processor",
+    "zh": "数字信号处理器",
+    "en_concept": "A processor that computes, e.g., device coordinates from electrical pulses.",
+    "zh_concept": "用于从电信号脉冲计算设备坐标等数据的处理器。",
+    "aliases": ["DSP"]
+  },
+  {
+    "en": "optical character recognition",
+    "zh": "光学字符识别",
+    "en_concept": "Technology that converts printed text/images into digital text.",
+    "zh_concept": "将纸质文本或图像转换为数字文本的技术。",
+    "aliases": ["OCR"]
+  },
+  {
+    "en": "computer-aided design",
+    "zh": "计算机辅助设计",
+    "en_concept": "Software used to create designs/drawings for printing or manufacturing.",
+    "zh_concept": "用于绘制并输出到制造或打印的设计软件。",
+    "aliases": ["CAD", "computer sided design"]
+  },
+  {
+    "en": "computed tomography scanner",
+    "zh": "计算机断层扫描仪",
+    "en_concept": "Technology that builds 3D images by slicing an object into thin layers.",
+    "zh_concept": "通过将物体切片成薄层来重构三维图像的成像技术。",
+    "aliases": ["CT scanner", "computed tomographic scanner"]
+  },
+  {
+    "en": "capacitive touch screen",
+    "zh": "电容式触摸屏",
+    "en_concept": "Detects touch by measuring changes in capacitance.",
+    "zh_concept": "通过检测电容变化来确定触点的触摸屏。",
+    "aliases": []
+  },
+  {
+    "en": "infra-red touch screen",
+    "zh": "红外式触摸屏",
+    "en_concept": "Uses infrared beams and sensors to detect touches.",
+    "zh_concept": "通过红外发射与传感器检测触摸位置。",
+    "aliases": ["IR touch screen"]
+  },
+  {
+    "en": "resistive touch screen",
+    "zh": "电阻式触摸屏",
+    "en_concept": "Uses two conductive layers that make contact where touched.",
+    "zh_concept": "靠两层导电层在触点处接触来检测触摸。",
+    "aliases": []
+  },
+  {
+    "en": "actuator",
+    "zh": "执行器",
+    "en_concept": "An output device that converts electrical energy to mechanical motion.",
+    "zh_concept": "将电能转换为机械运动的输出装置。",
+    "aliases": []
+  },
+  {
+    "en": "digital micromirror device",
+    "zh": "数字微镜器件",
+    "en_concept": "A chip with millions of tiny mirrors to create video displays.",
+    "zh_concept": "通过数百万微镜反射形成视频图像的芯片。",
+    "aliases": ["DMD"]
+  },
+  {
+    "en": "thermal bubble",
+    "zh": "热气泡（喷墨）",
+    "en_concept": "Inkjet technique where heat creates bubbles to eject ink onto paper.",
+    "zh_concept": "通过加热产生气泡将墨滴喷射到纸面的喷墨技术。",
+    "aliases": []
+  },
+  {
+    "en": "piezoelectric crystal",
+    "zh": "压电晶体",
+    "en_concept": "A crystal that vibrates in ink reservoirs to force ink out in inkjet printers.",
+    "zh_concept": "位于墨仓内，通过振动推动墨水喷出的晶体。",
+    "aliases": []
+  },
+  {
+    "en": "direct 3D printing",
+    "zh": "直接式3D打印",
+    "en_concept": "A technique where the print head moves in x, y, and z directions.",
+    "zh_concept": "打印头在x、y、z三轴移动进行成型的3D打印方式。",
+    "aliases": []
+  },
+  {
+    "en": "binder 3D printing",
+    "zh": "粘结剂式3D打印",
+    "en_concept": "A two-pass method: powder pass followed by a binding agent pass.",
+    "zh_concept": "先铺粉再喷粘结剂的双通道3D打印方法。",
+    "aliases": []
+  },
+  {
+    "en": "cathode",
+    "zh": "阴极",
+    "en_concept": "The negative electrode.",
+    "zh_concept": "带负电的电极。",
+    "aliases": []
+  },
+  {
+    "en": "anode",
+    "zh": "阳极",
+    "en_concept": "The positive electrode.",
+    "zh_concept": "带正电的电极。",
+    "aliases": ["snode"]
+  },
+  {
+    "en": "organic LED",
+    "zh": "有机发光二极管",
+    "en_concept": "A display technology using organic layers that emit light without a backlight.",
+    "zh_concept": "利用有机层发光、无需背光的显示技术。",
+    "aliases": ["OLED"]
+  },
+  {
+    "en": "loudspeaker",
+    "zh": "扬声器",
+    "en_concept": "An output device that converts electrical signals into sound.",
+    "zh_concept": "将电信号转换为声音的输出设备。",
+    "aliases": ["speaker"]
+  },
+  {
+    "en": "memory",
+    "zh": "存储器（内存）",
+    "en_concept": "Devices directly accessible by the CPU (e.g., RAM and ROM).",
+    "zh_concept": "CPU可直接访问的存储装置（如RAM、ROM），区别于外部存储。",
+    "aliases": []
+  },
+  {
+    "en": "random access memory",
+    "zh": "随机存取存储器",
+    "en_concept": "Primary memory that can be read from and written to.",
+    "zh_concept": "可读可写的主存。",
+    "aliases": ["RAM"]
+  },
+  {
+    "en": "read only memory",
+    "zh": "只读存储器",
+    "en_concept": "Primary memory that is read-only and cannot be changed.",
+    "zh_concept": "只能读取、不能改写的主存。",
+    "aliases": ["ROM"]
+  },
+  {
+    "en": "dynamic RAM",
+    "zh": "动态随机存取存储器",
+    "en_concept": "RAM that must be periodically refreshed.",
+    "zh_concept": "需要周期性刷新以保持数据的RAM。",
+    "aliases": ["DRAM"]
+  },
+  {
+    "en": "static RAM",
+    "zh": "静态随机存取存储器",
+    "en_concept": "RAM built from flip-flops that does not require refresh.",
+    "zh_concept": "由触发器构成、无需刷新即可保持数据的RAM。",
+    "aliases": ["SRAM"]
+  },
+  {
+    "en": "volatile",
+    "zh": "易失性",
+    "en_concept": "Describes memory that loses contents when power is off.",
+    "zh_concept": "指断电后会丢失内容的存储特性。",
+    "aliases": []
+  },
+  {
+    "en": "refresh",
+    "zh": "刷新",
+    "en_concept": "Recharging at intervals to maintain state (e.g., in DRAM capacitors).",
+    "zh_concept": "周期性恢复电荷以保持状态（如DRAM电容的充电）。",
+    "aliases": []
+  },
+  {
+    "en": "flip flop",
+    "zh": "触发器",
+    "en_concept": "A bistable electronic circuit with two stable states.",
+    "zh_concept": "具有两个稳定状态的双稳态电子电路。",
+    "aliases": []
+  },
+  {
+    "en": "latency",
+    "zh": "延迟",
+    "en_concept": "The delay in a system (e.g., time to locate a disk track).",
+    "zh_concept": "系统中的滞后时间（如找到磁盘磁道所需时间）。",
+    "aliases": []
+  },
+  {
+    "en": "SSD endurance",
+    "zh": "SSD耐久度",
+    "en_concept": "The guaranteed total number of program/erase cycles over an SSD’s usable life.",
+    "zh_concept": "固态硬盘在可用寿命内保证的总写入/擦除次数。",
+    "aliases": ["TBW (contextual)"]
+  },
+  {
+    "en": "optical storage",
+    "zh": "光存储",
+    "en_concept": "Storage that uses laser light to read/write data (CDs, DVDs, Blu-ray).",
+    "zh_concept": "利用激光读写数据的存储介质（如CD、DVD、蓝光）。",
+    "aliases": []
+  },
+  {
+    "en": "dual layering",
+    "zh": "双层记录",
+    "en_concept": "Using two recording layers in media such as DVDs/Blu-ray discs.",
+    "zh_concept": "在DVD或部分蓝光光盘中使用两层记录层的技术。",
+    "aliases": []
+  },
+  {
+    "en": "virtual memory",
+    "zh": "虚拟内存",
+    "en_concept": "A memory management technique that uses secondary storage to extend RAM.",
+    "zh_concept": "利用二级存储来弥补物理内存不足的内存管理技术。",
+    "aliases": []
+  },
+  {
+    "en": "disk thrashing",
+    "zh": "磁盘颠簸",
+    "en_concept": "Excessive swapping that causes high head movement and stalls performance.",
+    "zh_concept": "过度换入/换出导致磁头频繁移动、系统性能停滞的现象。",
+    "aliases": ["HDD thrashing"]
+  },
+  {
+    "en": "thrash point",
+    "zh": "颠簸点",
+    "en_concept": "The point where a program halts effective progress due to constant paging.",
+    "zh_concept": "因系统忙于数据换入换出而无法有效执行的临界点。",
+    "aliases": []
+  },
+  {
+    "en": "data redundancy",
+    "zh": "数据冗余",
+    "en_concept": "Unnecessary duplication of the same data across multiple devices.",
+    "zh_concept": "在多个设备上不必要地重复存储相同数据。",
+    "aliases": []
+  },
+  {
+    "en": "cloud storage",
+    "zh": "云存储",
+    "en_concept": "Storing data on offsite servers, often distributed across many locations.",
+    "zh_concept": "将数据存放在异地服务器上的存储方式，通常分布于多个地点。",
+    "aliases": []
+  },
+  {
+    "en": "network interface card",
+    "zh": "网络接口卡",
+    "en_concept": "Hardware that enables a device to connect to a network (e.g., the internet).",
+    "zh_concept": "使设备能够连接到网络（如互联网）的硬件组件。",
+    "aliases": ["NIC", "network adaptor", "network card"]
+  },
+  {
+    "en": "router",
+    "zh": "路由器",
+    "en_concept": "A device that moves data packets between different networks (e.g., LAN to WAN).",
+    "zh_concept": "在不同网络之间转发数据包的设备（如将LAN连接到WAN）。",
+    "aliases": []
+  },
+  {
+    "en": "static IP address",
+    "zh": "静态IP地址",
+    "en_concept": "An IP address that does not change.",
+    "zh_concept": "不会改变的固定IP地址。",
+    "aliases": []
+  },
+  {
+    "en": "MAC address",
+    "zh": "MAC地址",
+    "en_concept": "A unique hardware address; format NN-NN-NN-DD-DD-DD (manufacturer and device codes).",
+    "zh_concept": "唯一的硬件地址；格式NN-NN-NN-DD-DD-DD（厂商码与设备码）。",
+    "aliases": ["media access control address"]
+  },
+  {
+    "en": "dynamic IP address",
+    "zh": "动态IP地址",
+    "en_concept": "A temporary IP address assigned each time a device joins a network.",
+    "zh_concept": "设备每次接入网络时由系统临时分配的IP地址。",
+    "aliases": []
+  },
+  {
+    "en": "dynamic host configuration protocol",
+    "zh": "动态主机配置协议",
+    "en_concept": "A server/service that automatically provides and assigns IP addresses.",
+    "zh_concept": "自动提供并分配IP地址的网络服务/协议。",
+    "aliases": ["DHCP"]
+  }
+]
